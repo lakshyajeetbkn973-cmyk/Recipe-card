@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body{
+        height: 100vh;
+        background-color: blanchedalmond;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        line-height: 1.5;
+        counter-reset: hello;
+
+    }
+    .box{
+        height: 85%;
+        /*border: 1px solid black;*/
+        width: 25%;
+        border-radius: 20px;
+    }
+    .box:hover{
+        box-shadow: -5px 5px 5px 2px lightgray;
+        transform: translateY(-10px);
+    }
+    .photo{
+        height: 30%;
+        background-image: url(pasta.png);
+        background-size: cover;
+    }
+    .content{
+        height: 70%;
+        padding: 20px 20px;
+        background-color: white;
+    }
+    input:checked+span{
+        text-decoration: line-through;
+        color: gray;
+    }
+    ul{
+        list-style-type: none;
+    }
+    span{
+        padding-left: 10px;
+    }
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    li{
+        margin-left: 20px;
+    }
+    ul li{
+        border-bottom: 1px dashed lightgray;
+    }
+    .steps li::before{
+        counter-increment: hello;
+        content:counter(hello);
+        color: white;
+        background-color: orange;
+        flex-shrink: 0;
+    }
+    
+    .steps li{
+        display: flex;
+        gap: 20px;
+        flex-shrink: 0;
+    }
+    .steps li::before{
+        height: 20px;
+        width: 20px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    input{
+        accent-color: orange;
+    }
+
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="photo"></div>
+        <div class="content">
+            <h3>Vegetable Pasta</h3>
+            <p>Serve 2 - Meal</p>
+            <h4>Ingredients</h4>
+            <ul>
+                <li><label><input type="checkbox"><span>2 Bowl Pasta</span></input></label></li>
+                <li><label><input type="checkbox"><span>Chopped Veggeies</span></input></label></li>
+                <li><label><input type="checkbox"><span>2 tbsp Olive Oil</span></input></label></li>
+                <li><label><input type="checkbox"><span>Salt and Papper</span></input></label></li>
+            </ul>
+            <h4>Steps</h4>
+            <ol class="steps">
+                
+                <li>Boil the Pasta</li>
+                <li>Saute the  Chopped Vegetables</li>
+                <li>Mix Pasta with Veggeies and sprikle salt and papper</li>
+            </ol>
+        </div>
+    </div>
+    
+</body>
+</html>
